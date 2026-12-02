@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبادرة صناع الأثر الرقمي | جمعية عقول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">مبادرات جمعية عقول للتنمية المهنية</span>
+      <h1>مبادرة صناع الأثر الرقمي</h1>
+      <p>
+        نسعى لبناء جيل رقمي واعد يجمع بين المعرفة التقنية والتطبيق العملي والعمل التطوعي الهادف.
+      </p>
+      <div class="hero-actions">
+        <a href="#initiatives-section" class="btn btn-primary">استعرض المبادرات</a>
+        <a href="#volunteer-section" class="btn btn-outline">سجّل كمتطوع</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- قسم عرض المبادرات + البحث والتصفية -->
+    <section id="initiatives-section" class="card-section">
+      <div class="section-header">
+        <h2>المبادرات والبرامج</h2>
+        <p>ابحث بالاسم أو صفّ حسب المجال باستخدام البيانات المحملة من ملف JSON.</p>
+      </div>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="ابحث عن مبادرة أو وصف..."
+          aria-label="بحث عن مبادرة"
+        />
+        <select id="fieldFilter" aria-label="تصفية حسب المجال">
+          <option value="all">جميع المجالات</option>
+          <option value="التقنية">التقنية</option>
+          <option value="التطوع">التطوع</option>
+          <option value="البيئة">البيئة</option>
+          <option value="ريادة الأعمال">ريادة الأعمال</option>
+        </select>
+      </div>
+
+      <p id="statusMessage" class="status-msg"></p>
+      <div id="initiativesGrid" class="grid"></div>
+    </section>
+
+    <!-- قسم نموذج تسجيل المتطوع مع التحقق بالعربية -->
+    <section id="volunteer-section" class="card-section">
+      <div class="section-header">
+        <h2>نموذج تسجيل المتطوعين</h2>
+        <p>انضم إلى فريق المبادرة وشارك بوقتك ومهاراتك.</p>
+      </div>
+
+      <form id="volunteerForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">الاسم الثلاثي</label>
+          <input type="text" id="fullName" placeholder="مثال: صالح معاذ العامر" />
+          <small class="error-text" id="nameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" placeholder="example@domain.com" />
+          <small class="error-text" id="emailError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="track">المجال التطوعي المفضل</label>
+          <select id="track">
+            <option value="">اختر المجال...</option>
+            <option value="تطوير الويب والتقنية">تطوير الويب والتقنية</option>
+            <option value="تنظيم الفعاليات والورش">تنظيم الفعاليات والورش</option>
+            <option value="التصميم والإعلام">التصميم والإعلام</option>
+          </select>
+          <small class="error-text" id="trackError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">نبذة قصيرة عن خبراتك أو اهتمامك</label>
+          <textarea id="notes" rows="3" placeholder="اكتب نبذة مختصرة..."></textarea>
+          <small class="error-text" id="notesError"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">إرسال طلب التطوع</button>
+        <div id="formSuccess" class="success-box" hidden></div>
+      </form>
+    </section>
+
+    <!-- قسم جلب بيانات عامة عبر Fetch و async/await -->
+    <section id="api-section" class="card-section">
+      <div class="section-header">
+        <h2>مصادر ومعرفة إضافية (عبر API)</h2>
+        <p>جلب مقالات/موارد تجريبية من واجهة برمجة تطبيقات عامة باستخدام <code>fetch</code> و<code>async/await</code>.</p>
+      </div>
+
+      <button id="loadApiBtn" type="button" class="btn btn-secondary">جلب موارد من API</button>
+      <p id="apiStatus" class="status-msg"></p>
+      <div id="apiList" class="api-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>مشروع الأسبوع السابع — أساسيات تطوير الويب | جمعية عقول للتنمية المهنية</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
